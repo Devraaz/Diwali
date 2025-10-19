@@ -1,0 +1,211 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Diwali</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{% static 'fireworks.css' %}">
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #000;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3.5em;
+      animation: glow 2s infinite alternate;
+      letter-spacing: 2px;
+    }
+
+    h2, .custom-message {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.8em;
+      margin-top: 10px;
+      animation: floatIn 2s ease-in-out infinite alternate;
+      color: gold;
+      text-shadow: 0 0 15px orange, 0 0 25px gold;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px gold, 0 0 20px orange, 0 0 30px red; }
+      to { text-shadow: 0 0 20px yellow, 0 0 40px gold, 0 0 60px orange; }
+    }
+
+    @keyframes floatIn {
+      0% { transform: translateY(0); opacity: 0.8; }
+      100% { transform: translateY(-10px); opacity: 1; }
+    }
+
+    .button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      background: linear-gradient(45deg, gold, orange);
+      color: black;
+      border-radius: 30px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      display: inline-block;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px gold;
+    }
+
+    .button-container {
+      display: flex;
+      gap: 15px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+      bottom: 20px;
+      position: absolute;
+      justify-content: center;
+    }
+
+    #fireworks {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    /* 🔇 Mute Button */
+    #soundControl {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(255, 215, 0, 0.9);
+      border: none;
+      border-radius: 50%;
+      width: 45px;
+      height: 45px;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: 0 0 10px gold;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    #soundControl:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px orange;
+    }
+
+
+    
+  </style>
+</head>
+<body>
+
+
+    <div id="startOverlay" style="
+  position: fixed; top:0; left:0; width:100%; height:100%;
+  background: rgba(0,0,0,0.8); color:#FFD700;
+  display:flex; justify-content:center; align-items:center;
+  font-size:2em; cursor:pointer; z-index:9999;
+">
+  Tap to Celebrate ✨
+</div>
+
+
+  <h1>✨ Happy Diwali ✨</h1>
+  <h2>With love from {{ greeting.sender_name }}</h2>
+    {% if greeting.message %}
+    <p class="custom-message">{{ greeting.message }}</p>
+    {% endif %}
+
+  <div class="button-container">
+    <a href="{% url 'greeting_form' %}" class="button">🎆 Send Your Message</a>
+    <button id="shareBtn" class="button">🔗 Share This Greeting</button>
+  </div>
+
+  <!-- 🔊 Sound Control Button -->
+  <button id="soundControl" title="Toggle Sound">🔊</button>
+
+  <!-- 🔥 Background Fireworks Canvas -->
+  <canvas id="fireworks"></canvas>
+
+  <!-- 🔈 Firecracker Sound -->
+  <audio id="fireSound" loop>
+    <source src="{% static 'fireworks.mp3' %}" type="audio/mpeg">
+  </audio>
+
+  <script src="{% static 'fireworks.js' %}"></script>
+
+  <script>
+
+    const overlay = document.getElementById('startOverlay');
+    overlay.addEventListener('click', () => {
+    fireSound.play(); // start music
+    overlay.style.display = 'none'; // hide overlay
+    });
+
+
+    // 🎆 Share Feature
+    const shareBtn = document.getElementById('shareBtn');
+    shareBtn.addEventListener('click', async () => {
+      const shareUrl = window.location.href;
+      const shareText = "🎇 Check out this beautiful Diwali Greeting! 🎆";
+      try {
+        if (navigator.share) {
+          await navigator.share({
+            title: 'Happy Diwali ✨',
+            text: shareText,
+            url: shareUrl
+          });
+        } else {
+          await navigator.clipboard.writeText(shareUrl);
+          alert("🔗 Link copied to clipboard! Share it with your loved ones 💛");
+        }
+      } catch (err) {
+        console.error("Error sharing:", err);
+      }
+    });
+
+    // 🔈 Sound Control
+    const fireSound = document.getElementById('fireSound');
+    const soundControl = document.getElementById('soundControl');
+    let isPlaying = true;
+
+    const playSound = () => {
+      fireSound.play().then(() => {
+        isPlaying = true;
+        soundControl.textContent = '🔇';
+      }).catch(err => {
+        console.log("Autoplay blocked. User interaction required.");
+      });
+    };
+
+    const toggleSound = () => {
+      if (isPlaying) {
+        fireSound.pause();
+        isPlaying = true;
+        soundControl.textContent = '🔊';
+      } else {
+        playSound();
+      }
+    };
+
+    // Try to play when user first interacts
+    document.addEventListener('click', playSound, { once: true });
+    soundControl.addEventListener('click', toggleSound);
+  </script>
+</body>
+</html>
