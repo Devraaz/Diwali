@@ -25,9 +25,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-49hmbv#p=z$3g_29)_!l1&lzd2=ekub6%*8%^rj2(*o%y0$_cr'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = ['*', '192.168.0.102']
+ALLOWED_HOSTS = ['*', 'diwali.webokraft.in']
 
 
 # Application definition

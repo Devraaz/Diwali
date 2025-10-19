@@ -25,14 +25,15 @@
     }
 
     h1 {
-      font-size: 3.5em;
+      font-size: 4em;
+      font-family: 'Poppins', sans-serif;
       animation: glow 2s infinite alternate;
       letter-spacing: 2px;
     }
 
     h2, .custom-message {
       font-family: 'Great Vibes', cursive;
-      font-size: 2.8em;
+      font-size: 5em;
       margin-top: 10px;
       animation: floatIn 2s ease-in-out infinite alternate;
       color: gold;
@@ -56,6 +57,7 @@
       color: black;
       border-radius: 30px;
       font-weight: bold;
+      font-size: 40px;
       text-decoration: none;
       transition: transform 0.3s ease, box-shadow 0.3s ease;
       cursor: pointer;
@@ -70,6 +72,7 @@
 
     .button-container {
       display: flex;
+      flex-direction: column;
       gap: 15px;
       margin-top: 30px;
       flex-wrap: wrap;
@@ -120,6 +123,7 @@
   background: rgba(0,0,0,0.8); color:#FFD700;
   display:flex; justify-content:center; align-items:center;
   font-size:2em; cursor:pointer; z-index:9999;
+      font-family: 'Poppins', sans-serif;
 ">
   Tap to Celebrate ✨
 </div>
@@ -132,7 +136,7 @@
     {% endif %}
 
   <div class="button-container">
-    <a href="{% url 'greeting_form' %}" class="button">🎆 Send Your Message</a>
+    <a href="{% url 'greeting_form' %}" class="button">🎆 Create Your Message</a>
     <button id="shareBtn" class="button">🔗 Share This Greeting</button>
   </div>
 
